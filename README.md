@@ -1,40 +1,38 @@
-# 2eye — второй глаз
+# 2eye — second eye
 
-> Claude Code skill: задействовать **OpenAI Codex** (GPT) как боковой взгляд из другой модельной семьи — там, где ценна независимая проверка или его сила.
+> Claude Code skill: bring in **OpenAI Codex** (GPT) as a sideways look from a different model family — wherever an independent check or its particular strength is valuable.
 
-*A Claude Code skill that brings **OpenAI Codex** in "sideways" as a second, uncorrelated pair of eyes — for risky/irreversible changes, large refactors, stuck debugging, plan challenges and code-driven video pipelines. Codex advises or drafts; Claude always reviews and accepts.*
+## Idea
 
-## Идея
+Orchestration works along two axes:
 
-Оркестрация двухосевая:
+- **The "downward" axis** — delegate to Claude subagents (mechanical work → Sonnet, long digging → an isolated agent). Saves cost and keeps context clean.
+- **The "sideways" axis** (this skill) — call in **Codex**, a different lab. Claude and Codex make uncorrelated mistakes, so the second agent catches the first author's blind spots.
 
-- **Ось «вниз»** — делегировать Claude-субагентам (механика → Sonnet, долгие раскопки → изолированный агент). Экономия и чистота контекста.
-- **Ось «вбок»** (этот скилл) — позвать **Codex**, другую лабораторию. Claude и Codex ошибаются **некоррелированно**, поэтому второй агент ловит слепые пятна автора.
+Not a replacement for Claude, but insurance and reinforcement. Codex advises or drafts — **Claude always reviews and accepts**.
 
-Не замена Claude, а страховка и усиление. Codex советует или делает черновик — **Claude всегда приёмщик**.
+## When to turn it on
 
-## Когда включать
+`review` · `refactor` · `debug` · `challenge` — triggered by: risk/security (auth, money, migrations), a large refactor, being stuck after 2 attempts, a contested plan, a code-driven video pipeline (Remotion/ffmpeg). **Not** for taste/design/UI/text — that's Claude's strength.
 
-`review` · `refactor` · `debug` · `challenge` — по триггерам: риск/security (auth, деньги, миграции), крупный рефактор, залип после 2 попыток, спорный план, код-видео пайплайн (Remotion/ffmpeg). **Не** на вкус/дизайн/UI/текст — это сила Claude.
+Full description, modes, and discipline are in [`skills/2eye/SKILL.md`](skills/2eye/SKILL.md).
+See it in action on the [about page](https://izk404.github.io/2eye/).
 
-Полное описание, режимы и дисциплина — в [`skills/2eye/SKILL.md`](skills/2eye/SKILL.md).
-Наглядно — на [странице about](https://izk404.github.io/2eye/).
+## Requirements
 
-## Требования
+An installed and logged-in [OpenAI Codex CLI](https://github.com/openai/codex). The easiest route is the official [`openai/codex-plugin-cc`](https://github.com/openai/codex-plugin-cc) plugin (provides `/codex:review`, `/codex:rescue`, `/codex:adversarial-review`, and the `codex:codex-rescue` subagent). Log in with `codex login` (ChatGPT subscription or API key).
 
-Установленный и залогиненный [OpenAI Codex CLI](https://github.com/openai/codex). Проще всего — официальный плагин [`openai/codex-plugin-cc`](https://github.com/openai/codex-plugin-cc) (даёт `/codex:review`, `/codex:rescue`, `/codex:adversarial-review` и субагента `codex:codex-rescue`). Логин: `codex login` (подписка ChatGPT или API-ключ).
+## Installation
 
-## Установка
-
-Скопировать папку скилла в свои Claude Code skills:
+Copy the skill folder into your Claude Code skills:
 
 ```bash
 git clone https://github.com/izk404/2eye
 cp -r 2eye/skills/2eye ~/.claude/skills/2eye
 ```
 
-Затем вызывать `/2eye` (или `/2eye refactor <задача>`).
+Then invoke `/2eye` (or `/2eye refactor <task>`).
 
-## Лицензия
+## License
 
 [MIT](LICENSE)

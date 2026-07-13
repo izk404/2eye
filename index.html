@@ -7,8 +7,8 @@
     --ink: #e7ebf0;
     --muted: #8a94a2;
     --faint: #5c6673;
-    --cyan: #63b6c9;    /* ось «вбок» — Codex */
-    --amber: #e0a063;   /* ось «вниз» — Claude */
+    --cyan: #63b6c9;    /* sideways axis — Codex */
+    --amber: #e0a063;   /* down axis — Claude */
     --cyan-dim: rgba(99,182,201,0.14);
     --amber-dim: rgba(224,160,99,0.14);
     --good: #6fb08a;
@@ -197,11 +197,11 @@
 <div class="hero">
   <div class="wrap hero-grid">
     <div>
-      <div class="eyebrow">Claude&nbsp;Code&nbsp;skill · ручной&nbsp;режим · любая&nbsp;модель</div>
+      <div class="eyebrow">Claude&nbsp;Code&nbsp;skill · manual&nbsp;mode · any&nbsp;model</div>
       <h1><span class="num">2</span>eye</h1>
-      <span class="tag">// второй глаз</span>
-      <p class="thesis">Задействовать <strong>Codex (GPT)</strong> как боковой взгляд из другой лаборатории — там, где ценна независимая проверка или его сила. Не замена Claude, а страховка и усиление.</p>
-      <div class="callbar mono"><span class="p">/2eye</span> <span class="a">[review · refactor · debug · challenge] &lt;задача&gt;</span></div>
+      <span class="tag">// second eye</span>
+      <p class="thesis">Bring in <strong>Codex (GPT)</strong> as a sideways view from another lab — for where an independent check or its own strength matters. Not a replacement for Claude, but insurance and reinforcement.</p>
+      <div class="callbar mono"><span class="p">/2eye</span> <span class="a">[review · refactor · debug · challenge] &lt;task&gt;</span></div>
     </div>
     <canvas id="iris" width="680" height="680" aria-hidden="true"></canvas>
   </div>
@@ -209,25 +209,25 @@
 
 <section>
   <div class="wrap">
-    <div class="sec-head"><span class="idx">01</span><h2>Что это</h2></div>
-    <p class="lead">Оркестрация двухосевая. Ось <span class="am">«вниз»</span> — делегировать Claude-субагентам ради экономии и чистоты контекста. Этот скилл — ось <span class="cy">«вбок»</span>: позвать Codex, другую модельную семью.</p>
+    <div class="sec-head"><span class="idx">01</span><h2>What it is</h2></div>
+    <p class="lead">Orchestration is two-axis. The <span class="am">"down"</span> axis — delegate to Claude subagents for economy and cleanliness of context. This skill is the <span class="cy">"sideways"</span> axis: call in Codex, a different model family.</p>
 
     <div class="axes">
       <div class="node-main">
-        <div class="who mono">главная модель · Opus / Sonnet / Fable</div>
-        <div class="role">ведёт задачу сама и остаётся приёмщиком</div>
+        <div class="who mono">main model · Opus / Sonnet / Fable</div>
+        <div class="role">runs the task itself and stays the acceptor</div>
       </div>
       <div class="axis down">
-        <div class="dir">↓ вниз</div>
-        <h3>Claude-субагенты</h3>
-        <p>Механика → Sonnet. Долгие раскопки → изолированный агент. Экономия и чистота основного контекста.</p>
-        <div class="keeper mono">держит рефлекс orchestrator-mode</div>
+        <div class="dir">↓ down</div>
+        <h3>Claude subagents</h3>
+        <p>Mechanics → Sonnet. Long digging → an isolated agent. Economy and cleanliness of the main context.</p>
+        <div class="keeper mono">held by the orchestrator-mode reflex</div>
       </div>
       <div class="axis side">
-        <div class="dir">→ вбок</div>
+        <div class="dir">→ sideways</div>
         <h3>Codex (GPT)</h3>
-        <p>Некоррелированный глаз на дорогой ошибке и его личная сила: объёмный рефактор, упорная отладка, инженерия пайплайна.</p>
-        <div class="keeper mono">этот скилл · /2eye</div>
+        <p>An uncorrelated eye on a costly mistake, plus its own particular strength: large-scale refactors, stubborn debugging, pipeline engineering.</p>
+        <div class="keeper mono">this skill · /2eye</div>
       </div>
     </div>
   </div>
@@ -235,28 +235,28 @@
 
 <section>
   <div class="wrap">
-    <div class="sec-head"><span class="idx">02</span><h2>Почему вбок, а не вниз</h2></div>
+    <div class="sec-head"><span class="idx">02</span><h2>Why sideways, not down</h2></div>
     <blockquote class="why">
-      <p>Claude и Codex обучены разными лабораториями и <strong style="color:var(--ink)">ошибаются некоррелированно</strong>. Согласие двух значит больше самопроверки — а «ревьюер не писал этот код» ловит слепые пятна автора.</p>
-      <span class="src">// консенсус практиков cross-review</span>
+      <p>Claude and Codex are trained by different labs and <strong style="color:var(--ink)">make uncorrelated mistakes</strong>. Agreement between the two means more than self-checking — and "the reviewer didn't write this code" catches the author's blind spots.</p>
+      <span class="src">// consensus of cross-review practitioners</span>
     </blockquote>
   </div>
 </section>
 
 <section>
   <div class="wrap">
-    <div class="sec-head"><span class="idx">03</span><h2>Когда включать</h2></div>
+    <div class="sec-head"><span class="idx">03</span><h2>When to use</h2></div>
     <div class="trig-grid">
       <ul class="trig-list">
-        <li><span class="k">RISK</span><span class="v">Риск / необратимое: auth, деньги, миграции, потеря данных, security-ревью ветки</span></li>
-        <li><span class="k">REFACTOR</span><span class="v">Крупный, объёмный рефакторинг — сила Codex в доведении до правильности</span></li>
-        <li><span class="k">STUCK</span><span class="v">Залип после 2 своих попыток — упорная глубокая отладка</span></li>
-        <li><span class="k">PLAN</span><span class="v">Спорный план / архитектура — adversarial-разбор до необратимого</span></li>
-        <li><span class="k">VIDEO</span><span class="v">Код-видео пайплайн: Remotion, ffmpeg, монтажные скрипты</span></li>
+        <li><span class="k">RISK</span><span class="v">Risk / irreversible: auth, money, migrations, data loss, branch security review</span></li>
+        <li><span class="k">REFACTOR</span><span class="v">Large, sweeping refactor — Codex's strength at seeing it through to correctness</span></li>
+        <li><span class="k">STUCK</span><span class="v">Stuck after 2 of your own attempts — stubborn, deep debugging</span></li>
+        <li><span class="k">PLAN</span><span class="v">Contested plan / architecture — adversarial review before something irreversible</span></li>
+        <li><span class="k">VIDEO</span><span class="v">Code-video pipeline: Remotion, ffmpeg, editing scripts</span></li>
       </ul>
       <div class="never">
-        <div class="lbl">не звать</div>
-        <p>Вкус, дизайн / UI, текст, копирайт, художественное решение монтажа. Там сильнее Claude — Codex не зовётся даже в этом режиме.</p>
+        <div class="lbl">don't call</div>
+        <p>Taste, design / UI, text, copywriting, creative editing decisions. Claude is stronger there — Codex isn't called even in this mode.</p>
       </div>
     </div>
   </div>
@@ -264,26 +264,26 @@
 
 <section>
   <div class="wrap">
-    <div class="sec-head"><span class="idx">04</span><h2>Режимы</h2></div>
+    <div class="sec-head"><span class="idx">04</span><h2>Modes</h2></div>
     <div class="modes">
       <div class="mode">
         <div class="name">review</div>
-        <p class="desc">Второе мнение на текущий диф или решение.</p>
+        <p class="desc">A second opinion on the current diff or decision.</p>
         <span class="chip ro">sandbox: read-only</span>
       </div>
       <div class="mode">
         <div class="name">refactor</div>
-        <p class="desc">Codex рефакторит → Claude ревьюит его диф и принимает.</p>
-        <span class="chip rw">write · отдельная ветка</span>
+        <p class="desc">Codex refactors → Claude reviews its diff and accepts.</p>
+        <span class="chip rw">write · separate branch</span>
       </div>
       <div class="mode">
         <div class="name">debug</div>
-        <p class="desc">Отдать залипший баг на глубокую отладку.</p>
-        <span class="chip ro">read-only / write под фикс</span>
+        <p class="desc">Hand off a stuck bug for deep debugging.</p>
+        <span class="chip ro">read-only / write for the fix</span>
       </div>
       <div class="mode">
         <div class="name">challenge</div>
-        <p class="desc">Оспорить план, архитектуру или решение.</p>
+        <p class="desc">Challenge a plan, architecture, or decision.</p>
         <span class="chip ro">sandbox: read-only</span>
       </div>
     </div>
@@ -292,39 +292,39 @@
 
 <section>
   <div class="wrap">
-    <div class="sec-head"><span class="idx">05</span><h2>Дисциплина работы</h2></div>
+    <div class="sec-head"><span class="idx">05</span><h2>Working discipline</h2></div>
     <ul class="disc">
-      <li><span class="k">спек-паковка</span><span class="d">Codex не видит текущую сессию — бриф self-contained: goal, файлы in/out, constraints, definition of done, формат отчёта.</span></li>
-      <li><span class="k">least-privilege</span><span class="d">review / challenge → read-only (физически не пишет). refactor → write только в отдельной ветке.</span></li>
-      <li><span class="k">приёмка</span><span class="d">Результат без структуры или без verification-вывода = провал, <b>не интегрирую</b>. Ревьюю диф, не вклеиваю слепо.</span></li>
-      <li><span class="k">2 промаха → сам</span><span class="d">Не повторяю тот же бриф дословно. Два провала на подзадаче — делаю сам.</span></li>
-      <li><span class="k">квота Plus</span><span class="d">Общая с ChatGPT → точечно, не на каждый шаг; ограничиваю раунды cross-review.</span></li>
+      <li><span class="k">spec packing</span><span class="d">Codex doesn't see the current session — the brief must be self-contained: goal, files in/out, constraints, definition of done, report format.</span></li>
+      <li><span class="k">least-privilege</span><span class="d">review / challenge → read-only (physically can't write). refactor → write only on a separate branch.</span></li>
+      <li><span class="k">acceptance gate</span><span class="d">A result with no structure or no verification output = a failure, <b>I don't integrate it</b>. I review the diff, I don't paste it in blindly.</span></li>
+      <li><span class="k">2 misses → do it myself</span><span class="d">I don't repeat the same brief verbatim. Two failures on a subtask — I do it myself.</span></li>
+      <li><span class="k">Plus quota</span><span class="d">Shared with ChatGPT → spent sparingly, not on every step; I cap cross-review rounds.</span></li>
     </ul>
   </div>
 </section>
 
 <section class="golden">
   <div class="wrap">
-    <div class="eyebrow" style="text-align:center; margin-bottom:1rem;">золотое правило</div>
-    <p class="rule"><span class="cy">Codex</span> советует или делает черновик — <span class="am">Claude</span> решает и принимает. Всегда.</p>
+    <div class="eyebrow" style="text-align:center; margin-bottom:1rem;">golden rule</div>
+    <p class="rule"><span class="cy">Codex</span> advises or drafts — <span class="am">Claude</span> decides and accepts. Always.</p>
   </div>
 </section>
 
 <section>
   <div class="wrap">
-    <div class="sec-head"><span class="idx">06</span><h2>Рядом на полке</h2></div>
+    <div class="sec-head"><span class="idx">06</span><h2>On the same shelf</h2></div>
     <div class="eco">
       <div class="card">
         <div class="n">senior-fable</div>
-        <p>Оформленная Fable-версия оси «вниз». Её codex:rescue — частный случай этого же. 2eye шире: любая модель, только Codex.</p>
+        <p>A polished Fable version of the "down" axis. Its codex:rescue is a special case of the same thing. 2eye is broader: any model, Codex only.</p>
       </div>
       <div class="card">
         <div class="n">council</div>
-        <p>Совет нескольких голосов по одному вопросу — уже умеет рекрутить Codex-члена. 2eye — про делегирование одной задачи.</p>
+        <p>A council of several voices on one question — already able to recruit a Codex member. 2eye is about delegating a single task.</p>
       </div>
       <div class="card">
         <div class="n">orchestrator-mode</div>
-        <p>Рефлекс оси «вниз» (Claude-субагенты). 2eye — ось «вбок», не дублирует, а дополняет.</p>
+        <p>The reflex for the "down" axis (Claude subagents). 2eye is the "sideways" axis — it doesn't duplicate, it complements.</p>
       </div>
     </div>
   </div>
@@ -332,7 +332,7 @@
 
 <footer>
   <div class="wrap">
-    <p class="fnote">// рефлекс: на триггере вызываю /2eye сам, не переспрашивая<br>// под капотом — codex exec · /codex:* · субагент codex:codex-rescue · подписка ChatGPT Plus</p>
+    <p class="fnote">// reflex: on trigger I call /2eye myself, without asking first<br>// under the hood — codex exec · /codex:* · codex:codex-rescue subagent · ChatGPT Plus subscription</p>
   </div>
 </footer>
 

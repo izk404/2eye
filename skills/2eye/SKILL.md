@@ -1,104 +1,107 @@
 ---
 name: 2eye
 description: >
-  Ручной режим «второй глаз» (2eye) — задействовать OpenAI Codex (GPT, другая
-  модельная семья) как бокового исполнителя внутри текущей сессии Claude Code, на
-  ЛЮБОЙ главной модели (Opus/Sonnet). Включать, когда пользователь вызывает /2eye,
-  ИЛИ когда задача попала в Codex-триггер: рискованное/необратимое (auth, деньги,
-  миграции, потеря данных), крупный рефакторинг, залип после 2 попыток, спорный
-  план/архитектура, код-видео пайплайн (Remotion/ffmpeg/монтажные скрипты),
-  security-ревью ветки. НЕ включать на вкус/дизайн/UI/текст/художественный
-  монтаж — это сильная сторона Claude. Codex советует или делает черновик —
-  Claude всегда приёмщик.
+  Manual "second eye" (2eye) mode — bring in OpenAI Codex (GPT, a different
+  model family) as a sideways executor within the current Claude Code session, on
+  ANY primary model (Opus/Sonnet). Turn on when the user invokes /2eye,
+  OR when the task hits a Codex trigger: risky/irreversible (auth, money,
+  migrations, data loss), a large refactor, stuck after 2 attempts, a contested
+  plan/architecture, a code-driven video pipeline (Remotion/ffmpeg/editing scripts),
+  a security review of a branch. Do NOT turn on for taste/design/UI/text/artistic
+  video editing — that's Claude's strength. Codex advises or drafts —
+  Claude always reviews and accepts.
 ---
 
-# 2eye — второй глаз (Codex вбок)
+# 2eye — second eye (Codex sideways)
 
-## Что это
+## What this is
 
-Оркестрация двухосевая. Ось **«вниз»** — делегировать Claude-субагентам ради
-экономии и изоляции контекста (механика → Sonnet, долгие раскопки → изолированный
-read-only агент). Этот скилл — ось **«вбок»**: задействовать **Codex (OpenAI GPT)**,
-другую модельную семью, там, где ценна независимая проверка или его личная сила.
+Orchestration has two axes. The **"downward"** axis is delegating to Claude
+subagents for context economy and isolation (mechanics → Sonnet, long digging →
+an isolated read-only agent). This skill is the **"sideways"** axis: bring in
+**Codex (OpenAI GPT)**, a different model family, where an independent check or
+its own particular strength is valuable.
 
-Почему вбок, а не вниз: Codex и Claude обучены разными лабораториями и **ошибаются
-некоррелированно**. Согласие двух значит больше самопроверки; «ревьюер не писал
-этот код» ловит слепые пятна автора. Это не замена Claude, а страховка и усиление.
+Why sideways, not downward: Codex and Claude are trained by different labs and
+**make uncorrelated mistakes**. Agreement between the two counts for more than
+self-review; "a reviewer who didn't write this code" catches the author's blind
+spots. This isn't a replacement for Claude — it's insurance and reinforcement.
 
-Главная модель ведёт задачу сама и остаётся приёмщиком.
+The primary model drives the task itself and always remains the one that reviews and accepts.
 
-## Требования
+## Requirements
 
-Нужен установленный и залогиненный OpenAI Codex CLI (`codex`). Проще всего —
-официальный плагин [`openai/codex-plugin-cc`](https://github.com/openai/codex-plugin-cc):
-он даёт команды `/codex:review`, `/codex:rescue`, `/codex:adversarial-review` и
-субагента `codex:codex-rescue`. Логин — по подписке ChatGPT или API-ключу
-(`codex login`). Без установленного Codex скилл не работает.
+You need the OpenAI Codex CLI (`codex`) installed and logged in. The easiest way —
+the official plugin [`openai/codex-plugin-cc`](https://github.com/openai/codex-plugin-cc):
+it provides the commands `/codex:review`, `/codex:rescue`, `/codex:adversarial-review`, and
+the subagent `codex:codex-rescue`. Log in via a ChatGPT subscription or an API key
+(`codex login`). Without Codex installed, this skill does not work.
 
-## Когда включать (триггеры)
+## When to turn on (triggers)
 
-| Триггер | Режим | Почему Codex |
+| Trigger | Mode | Why Codex |
 |---|---|---|
-| Риск/необратимое: auth, деньги, миграции, потеря данных | `review` / `challenge` | цена ошибки высока → независимый глаз |
-| Security-ревью ветки | `challenge` | некоррелированные дыры |
-| Крупный/объёмный рефакторинг | `refactor` | сила Codex — объёмные правки, доведение до правильности |
-| Залип после 2 своих попыток | `debug` | упорная глубокая отладка |
-| Спорный план/архитектура | `challenge` | adversarial-разбор до необратимого |
-| Код-видео пайплайн: Remotion, ffmpeg, монтажные скрипты | `refactor` / `debug` | упорный инженер пайплайна (механику, не художественный монтаж) |
+| Risk/irreversible: auth, money, migrations, data loss | `review` / `challenge` | high cost of error → an independent eye |
+| Security review of a branch | `challenge` | uncorrelated holes |
+| Large/extensive refactor | `refactor` | Codex's strength — large-scale edits, driving to correctness |
+| Stuck after 2 of your own attempts | `debug` | persistent deep debugging |
+| Contested plan/architecture | `challenge` | adversarial breakdown before something irreversible happens |
+| Code-driven video pipeline: Remotion, ffmpeg, editing scripts | `refactor` / `debug` | a persistent pipeline engineer (mechanics, not artistic editing) |
 
-**Когда НЕ включать:** вкус, дизайн/UI, текст, копирайт, художественное решение
-монтажа (ритм/эмоция). Там сильнее Claude — Codex не зовётся даже в этом режиме.
+**When NOT to turn on:** taste, design/UI, text, copywriting, the artistic side
+of editing (rhythm/emotion). Claude is stronger there — Codex isn't called even in this mode.
 
-## Режимы
+## Modes
 
-| Режим | Что делает | Sandbox |
+| Mode | What it does | Sandbox |
 |---|---|---|
-| `review` | второе мнение на текущий диф/решение | `read-only` |
-| `refactor` | Codex рефакторит → **Claude ревьюит его диф и принимает** | `workspace-write` в отдельной ветке |
-| `debug` | отдать залипший баг на глубокую отладку | `read-only` (или write под фикс) |
-| `challenge` | оспорить план/архитектуру/решение | `read-only` |
+| `review` | second opinion on the current diff/decision | `read-only` |
+| `refactor` | Codex refactors → **Claude reviews its diff and accepts** | `workspace-write` on a separate branch |
+| `debug` | hand off a stuck bug for deep debugging | `read-only` (or write for the fix) |
+| `challenge` | contest a plan/architecture/decision | `read-only` |
 
-Режим можно назвать явно (`/2eye refactor …`) или выбрать по триггеру автоматически.
+The mode can be named explicitly (`/2eye refactor …`) or picked automatically by trigger.
 
-## Дисциплина работы
+## Working discipline
 
-1. **Спек-паковка.** Codex НЕ видит текущий диалог — брифинг self-contained по шаблону:
+1. **Spec packing.** Codex does NOT see the current conversation — the brief must be
+   self-contained, following this template:
    ```
-   Goal: <одна фраза>
-   Files: in scope: <пути> / out of scope: <остальное>
-   Constraints: <что нельзя менять, стиль, версии>
-   Definition of done: <точная команда/проверка>
-   Report format: <требуемая структура ответа>
+   Goal: <one sentence>
+   Files: in scope: <paths> / out of scope: <everything else>
+   Constraints: <what must not change, style, versions>
+   Definition of done: <exact command/check>
+   Report format: <required response structure>
    ```
 2. **Least-privilege sandbox.** `review`/`challenge` → `--sandbox read-only` (Codex
-   физически не пишет). `refactor`/write-`debug` → `--sandbox workspace-write` и
-   только в отдельной ветке/worktree (правило «один писатель на набор файлов»).
-3. **Приёмка (acceptance gate).** Результат без требуемой структуры или без
-   verification-вывода = проваленная делегация, **не интегрировать**. Главная
-   модель ревьюит диф Codex, а не вклеивает слепо.
-4. **2 промаха → сам.** Не повторять тот же бриф дословно (провал = брифу чего-то
-   не хватило, добавь недостающее). Два провала на одной подзадаче → сделать самому.
-5. **Квота подписки общая** с ChatGPT → звать Codex **точечно**, не на каждый шаг;
-   ограничивать раунды cross-review (иначе бесконечный пинг-понг).
+   physically cannot write). `refactor`/write-`debug` → `--sandbox workspace-write`, and
+   only on a separate branch/worktree (the "one writer per file set" rule).
+3. **Acceptance gate.** A result without the required structure or without
+   verification output = a failed delegation, **do not integrate it**. The primary
+   model reviews Codex's diff instead of pasting it in blindly.
+4. **Two failures → do it yourself.** Don't repeat the same brief verbatim (a failure means
+   the brief was missing something — add what's missing). Two failures on the same subtask → do it yourself.
+5. **Subscription quota is shared** with ChatGPT → call Codex **selectively**, not on every step;
+   limit cross-review rounds (otherwise it's an endless back-and-forth).
 
-## Как звать Codex технически
+## How to call Codex technically
 
-- **Read-only мнение/ревью** (главный путь):
-  `codex exec --sandbox read-only -o /tmp/2eye.txt "<бриф + формат отчёта>"` → прочитать файл, принять как отчёт. Идёт параллельно основной работе (независимый Bash-вызов).
-- **Готовые команды плагина:** `/codex:review` (ревью дифа), `/codex:adversarial-review` (оспорить), `/codex:rescue` (делегировать баг/фикс).
-- **Глубокое раскапывание в коде:** субагент `codex:codex-rescue` (Agent tool, `agentType: "codex:codex-rescue"`).
-- На ChatGPT-логине `--model` НЕ указывать — Codex берёт свой дефолт.
+- **Read-only opinion/review** (the main path):
+  `codex exec --sandbox read-only -o /tmp/2eye.txt "<brief + report format>"` → read the file, accept it as the report. Runs alongside the main work (an independent Bash call).
+- **Ready-made plugin commands:** `/codex:review` (review a diff), `/codex:adversarial-review` (contest), `/codex:rescue` (delegate a bug/fix).
+- **Deep code digging:** the subagent `codex:codex-rescue` (Agent tool, `agentType: "codex:codex-rescue"`).
+- On a ChatGPT login, do NOT specify `--model` — Codex uses its own default.
 
-## Золотое правило
+## Golden rule
 
-**Codex советует или делает черновик — Claude решает и принимает. Всегда.**
+**Codex advises or drafts — Claude decides and accepts. Always.**
 
-## Отношение к смежным паттернам
+## Relationship to adjacent patterns
 
-- Ось «вниз» (делегирование Claude-субагентам ради экономии и изоляции контекста) —
-  отдельный паттерн; 2eye её не дублирует, а дополняет осью «вбок».
-- [`senior-fable`](https://github.com/AndyShaman/senior-fable) — оркестрация с
-  делегированием субагентам и опциональным вторым мнением Codex; 2eye шире по
-  модели и сфокусирован только на Codex.
-- Совет нескольких моделей по одному вопросу (council-паттерн) может включать Codex
-  как отдельный голос; 2eye — про делегирование одной задачи одному Codex.
+- The "downward" axis (delegating to Claude subagents for context economy and isolation) is
+  a separate pattern; 2eye doesn't duplicate it, it complements it with the "sideways" axis.
+- [`senior-fable`](https://github.com/AndyShaman/senior-fable) — orchestration with
+  subagent delegation and an optional second opinion from Codex; 2eye is broader in
+  model scope and focused solely on Codex.
+- A multi-model council on a single question (the council pattern) can include Codex
+  as a separate voice; 2eye is about delegating one task to one Codex.
