@@ -1,0 +1,433 @@
+<style>
+  :root {
+    --ground: #0c0f14;
+    --surface: #141a22;
+    --surface-2: #1b232d;
+    --line: #26303c;
+    --ink: #e7ebf0;
+    --muted: #8a94a2;
+    --faint: #5c6673;
+    --cyan: #63b6c9;    /* ось «вбок» — Codex */
+    --amber: #e0a063;   /* ось «вниз» — Claude */
+    --cyan-dim: rgba(99,182,201,0.14);
+    --amber-dim: rgba(224,160,99,0.14);
+    --good: #6fb08a;
+    --warn: #d98b6a;
+    --shadow: 0 1px 0 rgba(255,255,255,0.03), 0 12px 32px rgba(0,0,0,0.45);
+    --maxw: 68rem;
+    --fs-eyebrow: 0.72rem;
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --ground: #f3f4f1;
+      --surface: #ffffff;
+      --surface-2: #f7f8f6;
+      --line: #e0e2dd;
+      --ink: #1a1f26;
+      --muted: #5c6673;
+      --faint: #97a0ab;
+      --cyan: #2c7f92;
+      --amber: #b0722f;
+      --cyan-dim: rgba(44,127,146,0.10);
+      --amber-dim: rgba(176,114,47,0.10);
+      --good: #3e7d59;
+      --warn: #b45a36;
+      --shadow: 0 1px 0 rgba(255,255,255,0.6), 0 12px 30px rgba(20,30,40,0.10);
+    }
+  }
+  :root[data-theme="dark"] {
+    --ground: #0c0f14; --surface: #141a22; --surface-2: #1b232d; --line: #26303c;
+    --ink: #e7ebf0; --muted: #8a94a2; --faint: #5c6673;
+    --cyan: #63b6c9; --amber: #e0a063;
+    --cyan-dim: rgba(99,182,201,0.14); --amber-dim: rgba(224,160,99,0.14);
+    --good:#6fb08a; --warn:#d98b6a;
+    --shadow: 0 1px 0 rgba(255,255,255,0.03), 0 12px 32px rgba(0,0,0,0.45);
+  }
+  :root[data-theme="light"] {
+    --ground: #f3f4f1; --surface: #ffffff; --surface-2: #f7f8f6; --line: #e0e2dd;
+    --ink: #1a1f26; --muted: #5c6673; --faint: #97a0ab;
+    --cyan: #2c7f92; --amber: #b0722f;
+    --cyan-dim: rgba(44,127,146,0.10); --amber-dim: rgba(176,114,47,0.10);
+    --good:#3e7d59; --warn:#b45a36;
+    --shadow: 0 1px 0 rgba(255,255,255,0.6), 0 12px 30px rgba(20,30,40,0.10);
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--ink);
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: "kern";
+  }
+  .mono { font-family: ui-monospace, "SF Mono", "Menlo", monospace; }
+  .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 clamp(1.25rem, 4vw, 3rem); }
+
+  .eyebrow {
+    font-family: ui-monospace, "SF Mono", "Menlo", monospace;
+    font-size: var(--fs-eyebrow);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--faint);
+  }
+
+  /* ---------- HERO ---------- */
+  .hero { position: relative; padding: clamp(3.5rem, 9vw, 7rem) 0 clamp(2.5rem,5vw,4rem); overflow: hidden; }
+  .hero-grid {
+    position: relative; z-index: 2;
+    display: grid; grid-template-columns: 1.35fr 1fr; gap: 2.5rem; align-items: center;
+  }
+  @media (max-width: 760px) { .hero-grid { grid-template-columns: 1fr; } #iris { order: -1; max-width: 240px; } }
+  #iris { width: 100%; max-width: 340px; aspect-ratio: 1; display: block; margin-left: auto; }
+  .hero h1 {
+    font-size: clamp(3.4rem, 11vw, 6.6rem);
+    line-height: 0.9; margin: 0.9rem 0 0; font-weight: 680;
+    letter-spacing: -0.03em; text-wrap: balance;
+  }
+  .hero h1 .num { color: var(--cyan); }
+  .hero .tag {
+    display: inline-block; margin-top: 0.4rem;
+    font-family: ui-monospace, "SF Mono", monospace;
+    font-size: clamp(0.85rem, 2vw, 1rem); letter-spacing: 0.08em; color: var(--amber);
+  }
+  .hero .thesis {
+    margin: 1.6rem 0 0; max-width: 34ch; font-size: 1.12rem; color: var(--muted);
+  }
+  .hero .thesis strong { color: var(--ink); font-weight: 600; }
+  .callbar {
+    margin-top: 1.8rem; display: inline-flex; align-items: center; gap: 0.6rem;
+    padding: 0.6rem 0.95rem; border: 1px solid var(--line); border-radius: 6px;
+    background: var(--surface); box-shadow: var(--shadow);
+    font-family: ui-monospace, "SF Mono", monospace; font-size: 0.92rem;
+    max-width: 100%; overflow-x: auto;
+  }
+  .callbar .p { color: var(--cyan); }
+  .callbar .a { color: var(--muted); white-space: nowrap; }
+
+  /* ---------- SECTION SHELL ---------- */
+  section { padding: clamp(2.5rem, 6vw, 4.5rem) 0; border-top: 1px solid var(--line); }
+  .sec-head { display: flex; align-items: baseline; gap: 1rem; margin-bottom: 2rem; }
+  .sec-head h2 { font-size: clamp(1.5rem, 3.5vw, 2.1rem); margin: 0; letter-spacing: -0.02em; font-weight: 640; }
+  .sec-head .idx { font-family: ui-monospace, monospace; font-size: 0.8rem; color: var(--cyan); padding-top: 0.35rem; }
+
+  .lead { font-size: 1.25rem; max-width: 46ch; line-height: 1.5; margin: 0; }
+  .lead .cy { color: var(--cyan); font-weight: 600; }
+  .lead .am { color: var(--amber); font-weight: 600; }
+
+  /* ---------- AXES DIAGRAM ---------- */
+  .axes { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2.4rem; }
+  .node-main {
+    grid-column: 1 / -1; text-align: center; padding: 1.1rem;
+    border: 1px dashed var(--line); border-radius: 8px; background: var(--surface-2);
+  }
+  .node-main .who { font-weight: 640; }
+  .node-main .role { color: var(--muted); font-size: 0.92rem; }
+  .axis {
+    padding: 1.4rem; border-radius: 10px; border: 1px solid var(--line);
+    background: var(--surface); box-shadow: var(--shadow); position: relative;
+  }
+  .axis.down { border-top: 3px solid var(--amber); }
+  .axis.side { border-top: 3px solid var(--cyan); }
+  .axis .dir { font-family: ui-monospace, monospace; font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; }
+  .axis.down .dir { color: var(--amber); }
+  .axis.side .dir { color: var(--cyan); }
+  .axis h3 { margin: 0.5rem 0 0.4rem; font-size: 1.15rem; }
+  .axis p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+  .axis .keeper { margin-top: 0.9rem; font-family: ui-monospace, monospace; font-size: 0.72rem; color: var(--faint); }
+  @media (max-width: 620px) { .axes { grid-template-columns: 1fr; } }
+
+  /* ---------- WHY quote ---------- */
+  .why { border-left: 3px solid var(--cyan); padding: 0.4rem 0 0.4rem 1.4rem; margin: 0; max-width: 52ch; }
+  .why p { font-size: 1.18rem; line-height: 1.5; margin: 0; }
+  .why .src { display: block; margin-top: 0.7rem; color: var(--faint); font-size: 0.85rem; font-family: ui-monospace, monospace; }
+
+  /* ---------- TRIGGERS ---------- */
+  .trig-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 1.5rem; }
+  @media (max-width: 680px) { .trig-grid { grid-template-columns: 1fr; } }
+  .trig-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.55rem; }
+  .trig-list li { display: flex; gap: 0.75rem; align-items: baseline; padding: 0.7rem 0.9rem; background: var(--surface); border: 1px solid var(--line); border-radius: 7px; }
+  .trig-list li .k { color: var(--cyan); font-family: ui-monospace, monospace; font-size: 0.75rem; white-space: nowrap; padding-top: 0.15rem; }
+  .trig-list li .v { font-size: 0.96rem; }
+  .never { padding: 1.2rem; border: 1px dashed var(--line); border-radius: 8px; background: transparent; align-self: start; }
+  .never .lbl { color: var(--warn); font-family: ui-monospace, monospace; font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; }
+  .never p { margin: 0.5rem 0 0; color: var(--muted); font-size: 0.95rem; }
+
+  /* ---------- MODES ---------- */
+  .modes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+  @media (max-width: 680px) { .modes { grid-template-columns: 1fr; } }
+  .mode { padding: 1.3rem; border-radius: 10px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); }
+  .mode .name { font-family: ui-monospace, monospace; font-size: 1.05rem; color: var(--cyan); }
+  .mode .desc { margin: 0.55rem 0 0.9rem; color: var(--ink); font-size: 0.97rem; }
+  .chip { display: inline-block; font-family: ui-monospace, monospace; font-size: 0.7rem; padding: 0.2rem 0.5rem; border-radius: 4px; letter-spacing: 0.04em; }
+  .chip.ro { background: var(--cyan-dim); color: var(--cyan); }
+  .chip.rw { background: var(--amber-dim); color: var(--amber); }
+
+  /* ---------- DISCIPLINE ---------- */
+  .disc { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.7rem; }
+  .disc li { display: grid; grid-template-columns: 12rem 1fr; gap: 1rem; padding: 0.85rem 0; border-bottom: 1px solid var(--line); }
+  .disc li:last-child { border-bottom: 0; }
+  .disc .k { font-family: ui-monospace, monospace; font-size: 0.85rem; color: var(--amber); }
+  .disc .d { color: var(--muted); font-size: 0.97rem; }
+  .disc .d b { color: var(--ink); font-weight: 600; }
+  @media (max-width: 620px) { .disc li { grid-template-columns: 1fr; gap: 0.2rem; } }
+
+  /* ---------- GOLDEN ---------- */
+  .golden { text-align: center; padding: clamp(2.5rem,6vw,4rem) 1rem; }
+  .golden .rule { font-size: clamp(1.5rem, 4.5vw, 2.6rem); line-height: 1.25; max-width: 20ch; margin: 0 auto; letter-spacing: -0.02em; text-wrap: balance; font-weight: 620; }
+  .golden .rule .cy { color: var(--cyan); }
+  .golden .rule .am { color: var(--amber); }
+
+  /* ---------- ECOSYSTEM ---------- */
+  .eco { display: grid; grid-template-columns: repeat(3,1fr); gap: 1rem; }
+  @media (max-width: 680px) { .eco { grid-template-columns: 1fr; } }
+  .eco .card { padding: 1.2rem; border: 1px solid var(--line); border-radius: 9px; background: var(--surface-2); }
+  .eco .card .n { font-family: ui-monospace, monospace; font-size: 0.9rem; color: var(--ink); }
+  .eco .card p { margin: 0.5rem 0 0; color: var(--muted); font-size: 0.9rem; }
+
+  footer { border-top: 1px solid var(--line); padding: 2.5rem 0 3.5rem; }
+  footer .fnote { color: var(--faint); font-size: 0.85rem; font-family: ui-monospace, monospace; line-height: 1.8; }
+
+  a { color: var(--cyan); }
+  :focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; border-radius: 3px; }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+
+<div class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Claude&nbsp;Code&nbsp;skill · ручной&nbsp;режим · любая&nbsp;модель</div>
+      <h1><span class="num">2</span>eye</h1>
+      <span class="tag">// второй глаз</span>
+      <p class="thesis">Задействовать <strong>Codex (GPT)</strong> как боковой взгляд из другой лаборатории — там, где ценна независимая проверка или его сила. Не замена Claude, а страховка и усиление.</p>
+      <div class="callbar mono"><span class="p">/2eye</span> <span class="a">[review · refactor · debug · challenge] &lt;задача&gt;</span></div>
+    </div>
+    <canvas id="iris" width="680" height="680" aria-hidden="true"></canvas>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head"><span class="idx">01</span><h2>Что это</h2></div>
+    <p class="lead">Оркестрация двухосевая. Ось <span class="am">«вниз»</span> — делегировать Claude-субагентам ради экономии и чистоты контекста. Этот скилл — ось <span class="cy">«вбок»</span>: позвать Codex, другую модельную семью.</p>
+
+    <div class="axes">
+      <div class="node-main">
+        <div class="who mono">главная модель · Opus / Sonnet / Fable</div>
+        <div class="role">ведёт задачу сама и остаётся приёмщиком</div>
+      </div>
+      <div class="axis down">
+        <div class="dir">↓ вниз</div>
+        <h3>Claude-субагенты</h3>
+        <p>Механика → Sonnet. Долгие раскопки → изолированный агент. Экономия и чистота основного контекста.</p>
+        <div class="keeper mono">держит рефлекс orchestrator-mode</div>
+      </div>
+      <div class="axis side">
+        <div class="dir">→ вбок</div>
+        <h3>Codex (GPT)</h3>
+        <p>Некоррелированный глаз на дорогой ошибке и его личная сила: объёмный рефактор, упорная отладка, инженерия пайплайна.</p>
+        <div class="keeper mono">этот скилл · /2eye</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head"><span class="idx">02</span><h2>Почему вбок, а не вниз</h2></div>
+    <blockquote class="why">
+      <p>Claude и Codex обучены разными лабораториями и <strong style="color:var(--ink)">ошибаются некоррелированно</strong>. Согласие двух значит больше самопроверки — а «ревьюер не писал этот код» ловит слепые пятна автора.</p>
+      <span class="src">// консенсус практиков cross-review</span>
+    </blockquote>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head"><span class="idx">03</span><h2>Когда включать</h2></div>
+    <div class="trig-grid">
+      <ul class="trig-list">
+        <li><span class="k">RISK</span><span class="v">Риск / необратимое: auth, деньги, миграции, потеря данных, security-ревью ветки</span></li>
+        <li><span class="k">REFACTOR</span><span class="v">Крупный, объёмный рефакторинг — сила Codex в доведении до правильности</span></li>
+        <li><span class="k">STUCK</span><span class="v">Залип после 2 своих попыток — упорная глубокая отладка</span></li>
+        <li><span class="k">PLAN</span><span class="v">Спорный план / архитектура — adversarial-разбор до необратимого</span></li>
+        <li><span class="k">VIDEO</span><span class="v">Код-видео пайплайн: Remotion, ffmpeg, монтажные скрипты</span></li>
+      </ul>
+      <div class="never">
+        <div class="lbl">не звать</div>
+        <p>Вкус, дизайн / UI, текст, копирайт, художественное решение монтажа. Там сильнее Claude — Codex не зовётся даже в этом режиме.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head"><span class="idx">04</span><h2>Режимы</h2></div>
+    <div class="modes">
+      <div class="mode">
+        <div class="name">review</div>
+        <p class="desc">Второе мнение на текущий диф или решение.</p>
+        <span class="chip ro">sandbox: read-only</span>
+      </div>
+      <div class="mode">
+        <div class="name">refactor</div>
+        <p class="desc">Codex рефакторит → Claude ревьюит его диф и принимает.</p>
+        <span class="chip rw">write · отдельная ветка</span>
+      </div>
+      <div class="mode">
+        <div class="name">debug</div>
+        <p class="desc">Отдать залипший баг на глубокую отладку.</p>
+        <span class="chip ro">read-only / write под фикс</span>
+      </div>
+      <div class="mode">
+        <div class="name">challenge</div>
+        <p class="desc">Оспорить план, архитектуру или решение.</p>
+        <span class="chip ro">sandbox: read-only</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head"><span class="idx">05</span><h2>Дисциплина работы</h2></div>
+    <ul class="disc">
+      <li><span class="k">спек-паковка</span><span class="d">Codex не видит текущую сессию — бриф self-contained: goal, файлы in/out, constraints, definition of done, формат отчёта.</span></li>
+      <li><span class="k">least-privilege</span><span class="d">review / challenge → read-only (физически не пишет). refactor → write только в отдельной ветке.</span></li>
+      <li><span class="k">приёмка</span><span class="d">Результат без структуры или без verification-вывода = провал, <b>не интегрирую</b>. Ревьюю диф, не вклеиваю слепо.</span></li>
+      <li><span class="k">2 промаха → сам</span><span class="d">Не повторяю тот же бриф дословно. Два провала на подзадаче — делаю сам.</span></li>
+      <li><span class="k">квота Plus</span><span class="d">Общая с ChatGPT → точечно, не на каждый шаг; ограничиваю раунды cross-review.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="golden">
+  <div class="wrap">
+    <div class="eyebrow" style="text-align:center; margin-bottom:1rem;">золотое правило</div>
+    <p class="rule"><span class="cy">Codex</span> советует или делает черновик — <span class="am">Claude</span> решает и принимает. Всегда.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head"><span class="idx">06</span><h2>Рядом на полке</h2></div>
+    <div class="eco">
+      <div class="card">
+        <div class="n">senior-fable</div>
+        <p>Оформленная Fable-версия оси «вниз». Её codex:rescue — частный случай этого же. 2eye шире: любая модель, только Codex.</p>
+      </div>
+      <div class="card">
+        <div class="n">council</div>
+        <p>Совет нескольких голосов по одному вопросу — уже умеет рекрутить Codex-члена. 2eye — про делегирование одной задачи.</p>
+      </div>
+      <div class="card">
+        <div class="n">orchestrator-mode</div>
+        <p>Рефлекс оси «вниз» (Claude-субагенты). 2eye — ось «вбок», не дублирует, а дополняет.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p class="fnote">// рефлекс: на триггере вызываю /2eye сам, не переспрашивая<br>// под капотом — codex exec · /codex:* · субагент codex:codex-rescue · подписка ChatGPT Plus</p>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var c = document.getElementById('iris');
+    if (!c) return;
+    var ctx = c.getContext('2d');
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var S = 680, R = S / 2;
+
+    function cssVar(name, fb) {
+      var v = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+      return v || fb;
+    }
+    function hexToRgba(h, a) {
+      h = h.replace('#', '');
+      if (h.length === 3) h = h[0]+h[0]+h[1]+h[1]+h[2]+h[2];
+      var n = parseInt(h, 16);
+      return 'rgba(' + ((n>>16)&255) + ',' + ((n>>8)&255) + ',' + (n&255) + ',' + a + ')';
+    }
+
+    var t0 = null;
+    function draw(ts) {
+      if (t0 === null) t0 = ts;
+      var el = (ts - t0) / 1000;
+      var open = reduce ? 1 : Math.min(1, el / 1.1);
+      var ease = 1 - Math.pow(1 - open, 3);
+      var cy = cssVar('--cyan', '#63b6c9'), am = cssVar('--amber', '#e0a063');
+
+      ctx.clearRect(0, 0, S, S);
+      ctx.save();
+      ctx.translate(R, R);
+
+      for (var i = 0; i < 4; i++) {
+        var rr = R * (0.94 - i * 0.11);
+        ctx.beginPath();
+        ctx.arc(0, 0, rr, 0, Math.PI * 2);
+        ctx.strokeStyle = hexToRgba(cy, 0.10 + i * 0.03);
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      }
+
+      var blades = 8;
+      var apR = R * 0.62;
+      var pupil = R * (0.30 - 0.16 * ease);
+      ctx.rotate(-ease * 0.35);
+      for (var b = 0; b < blades; b++) {
+        var a1 = (b / blades) * Math.PI * 2;
+        var a2 = ((b + 1) / blades) * Math.PI * 2;
+        ctx.beginPath();
+        ctx.moveTo(Math.cos(a1) * pupil, Math.sin(a1) * pupil);
+        ctx.lineTo(Math.cos(a1) * apR, Math.sin(a1) * apR);
+        ctx.arc(0, 0, apR, a1, a2);
+        ctx.lineTo(Math.cos(a2) * pupil, Math.sin(a2) * pupil);
+        ctx.closePath();
+        ctx.fillStyle = hexToRgba(cy, 0.045 + (b % 2) * 0.03);
+        ctx.fill();
+        ctx.strokeStyle = hexToRgba(cy, 0.22);
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      }
+
+      var gaze = ease * R * 0.10;
+      var grd = ctx.createRadialGradient(gaze, 0, 0, gaze, 0, pupil * 1.4);
+      grd.addColorStop(0, hexToRgba(cy, 0.55 * ease));
+      grd.addColorStop(0.6, hexToRgba(cy, 0.14 * ease));
+      grd.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.beginPath();
+      ctx.arc(gaze, 0, pupil, 0, Math.PI * 2);
+      ctx.fillStyle = grd;
+      ctx.fill();
+      ctx.strokeStyle = hexToRgba(cy, 0.6);
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(0, apR * 0.5);
+      ctx.lineTo(0, R * 0.9);
+      ctx.strokeStyle = hexToRgba(am, 0.35 * ease);
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(apR * 0.5, 0);
+      ctx.lineTo(R * 0.9, 0);
+      ctx.strokeStyle = hexToRgba(cy, 0.5 * ease);
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      ctx.restore();
+
+      if (!reduce && el < 1.4) requestAnimationFrame(draw);
+    }
+    requestAnimationFrame(draw);
+    var mo = new MutationObserver(function () { t0 = null; requestAnimationFrame(draw); });
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  })();
+</script>
