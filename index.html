@@ -269,22 +269,22 @@
       <div class="mode">
         <div class="name">review</div>
         <p class="desc">A second opinion on the current diff or decision.</p>
-        <span class="chip ro">sandbox: read-only</span>
+        <span class="chip ro">locked: read one folder</span>
       </div>
       <div class="mode">
         <div class="name">refactor</div>
         <p class="desc">Codex refactors → Claude reviews its diff and accepts.</p>
-        <span class="chip rw">write · separate branch</span>
+        <span class="chip rw">write · one worktree only</span>
       </div>
       <div class="mode">
         <div class="name">debug</div>
         <p class="desc">Hand off a stuck bug for deep debugging.</p>
-        <span class="chip ro">read-only / write for the fix</span>
+        <span class="chip ro">read / write for the fix</span>
       </div>
       <div class="mode">
         <div class="name">challenge</div>
         <p class="desc">Challenge a plan, architecture, or decision.</p>
-        <span class="chip ro">sandbox: read-only</span>
+        <span class="chip ro">locked: read one folder</span>
       </div>
     </div>
   </div>
@@ -332,7 +332,7 @@
 
 <footer>
   <div class="wrap">
-    <p class="fnote">// reflex: on trigger I call /2eye myself, without asking first<br>// under the hood — codex exec · /codex:* · codex:codex-rescue subagent · ChatGPT Plus subscription</p>
+    <p class="fnote">// reflex: on trigger I call /2eye myself, without asking first<br>// under the hood — codex_locked.py (real binary · no user config · one-folder permission profile · network off)</p>
   </div>
 </footer>
 

@@ -22,6 +22,8 @@ See it in action on the [about page](https://izk404.github.io/2eye/).
 
 An installed and logged-in [OpenAI Codex CLI](https://github.com/openai/codex). The easiest route is the official [`openai/codex-plugin-cc`](https://github.com/openai/codex-plugin-cc) plugin (provides `/codex:review`, `/codex:rescue`, `/codex:adversarial-review`, and the `codex:codex-rescue` subagent). Log in with `codex login` (ChatGPT subscription or API key).
 
+The skill calls Codex through `skills/2eye/codex_locked.py`, which locks it to one folder: plain `codex exec --sandbox read-only` still reads the whole disk. Check the lock with `python3 ~/.claude/skills/2eye/codex_locked.py --canary`.
+
 ## Installation
 
 Copy the skill folder into your Claude Code skills:

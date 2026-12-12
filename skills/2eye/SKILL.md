@@ -55,10 +55,10 @@ of editing (rhythm/emotion). Claude is stronger there — Codex isn't called eve
 
 | Mode | What it does | Sandbox |
 |---|---|---|
-| `review` | second opinion on the current diff/decision | `read-only` |
-| `refactor` | Codex refactors → **Claude reviews its diff and accepts** | `workspace-write` on a separate branch |
-| `debug` | hand off a stuck bug for deep debugging | `read-only` (or write for the fix) |
-| `challenge` | contest a plan/architecture/decision | `read-only` |
+| `review` | second opinion on the current diff/decision | `codex_locked.py read` |
+| `refactor` | Codex refactors → **Claude reviews its diff and accepts** | `codex_locked.py write` in a separate worktree |
+| `debug` | hand off a stuck bug for deep debugging | `read` (or `write` for the fix) |
+| `challenge` | contest a plan/architecture/decision | `codex_locked.py read` |
 
 The mode can be named explicitly (`/2eye refactor …`) or picked automatically by trigger.
 
@@ -73,9 +73,9 @@ The mode can be named explicitly (`/2eye refactor …`) or picked automatically 
    Definition of done: <exact command/check>
    Report format: <required response structure>
    ```
-2. **Least-privilege sandbox.** `review`/`challenge` → `--sandbox read-only` (Codex
-   physically cannot write). `refactor`/write-`debug` → `--sandbox workspace-write`, and
-   only on a separate branch/worktree (the "one writer per file set" rule).
+2. **Least-privilege sandbox.** `review`/`challenge` → `codex_locked.py read` (Codex reads
+   only the given folder and writes nothing). `refactor`/write-`debug` → `codex_locked.py write`,
+   and only in a separate branch/worktree (the "one writer per file set" rule).
 3. **Acceptance gate.** A result without the required structure or without
    verification output = a failed delegation, **do not integrate it**. The primary
    model reviews Codex's diff instead of pasting it in blindly.
@@ -86,11 +86,26 @@ The mode can be named explicitly (`/2eye refactor …`) or picked automatically 
 
 ## How to call Codex technically
 
-- **Read-only opinion/review** (the main path):
-  `codex exec --sandbox read-only -o /tmp/2eye.txt "<brief + report format>"` → read the file, accept it as the report. Runs alongside the main work (an independent Bash call).
-- **Ready-made plugin commands:** `/codex:review` (review a diff), `/codex:adversarial-review` (contest), `/codex:rescue` (delegate a bug/fix).
-- **Deep code digging:** the subagent `codex:codex-rescue` (Agent tool, `agentType: "codex:codex-rescue"`).
-- On a ChatGPT login, do NOT specify `--model` — Codex uses its own default.
+Do NOT call plain `codex exec --sandbox read-only|workspace-write`. A canary test showed:
+both sandbox modes block writes but still let Codex **read the whole disk**; MCP servers from
+`~/.codex/config.toml` (computer use and the like) run outside the sandbox; and some terminals
+put a `codex` wrapper first on PATH that attaches extra MCP servers. `codex_locked.py` (next to
+this file) closes all three: the real binary resolved with `realpath`, `--ignore-user-config`,
+and a permission profile limited to one folder, network off. Denials then come from the OS sandbox.
+
+- **Read** (review, challenge, debug without a fix) — the main path:
+  `python3 <skill dir>/codex_locked.py read <folder> <brief.txt> <answer.txt>` → read `answer.txt`,
+  accept it as the report. Codex sees only `<folder>`: put a copy of the relevant files there
+  rather than your whole home directory. Runs alongside the main work (an independent Bash call).
+- **Write** (refactor, debug with a fix):
+  `python3 <skill dir>/codex_locked.py write <worktree> <brief.txt> <answer.txt>` → then review
+  `git diff` in the worktree. Git does not work for Codex there (the shared `.git` is outside),
+  so tell it "edit files, do not commit"; Claude commits.
+- **Check the lock** after updating Codex: `python3 <skill dir>/codex_locked.py --canary` → PASS.
+- **The plugin** (`/codex:review`, `/codex:adversarial-review`, `/codex:rescue`, the subagent
+  `codex:codex-rescue`) starts `codex app-server` with your user config and full-disk reads.
+  Use it only when the user typed the command themselves, not as an automatic 2eye call.
+- The script does not pass `--model`: Codex uses its own default.
 
 ## Golden rule
 
